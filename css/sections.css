@@ -816,7 +816,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--px-16);
-  padding: 80px var(--px-32) 54px;
+  padding: 104px var(--px-32) 54px;
   background: var(--surface-default);
   border-radius: var(--radius-4xl);   /* 100 desktop / 50 mobile */
   text-align: center;
@@ -837,7 +837,7 @@
   .char-card { flex-basis: 100%; max-width: 360px; }
   .char-card__img { aspect-ratio: 392 / 340; }
   .char-card__img img { width: 56%; margin-top: 4%; }
-  .char-card__body { padding: 72px var(--px-24) var(--px-40); }
+  .char-card__body { padding: 92px var(--px-24) var(--px-40); }
 }
 
 @media (prefers-reduced-motion: reduce) {
