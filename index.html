@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabby's Dollhouse — Homepage prototype</title>
   <meta name="description" content="Responsive homepage prototype for Gabby's Dollhouse. Portfolio project by Orlando Antonio.">
-  <script>document.documentElement.className = "js";</script>
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/sections.css">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
   <script src="js/sound.js" defer></script>
+  <script src="js/characters.js" defer></script>
   <script src="js/main.js" defer></script>
   <script type="module" src="js/bubbles.js"></script>
 </head>
@@ -33,7 +34,7 @@
 
       <ul class="menu-bar container" id="menu-bar">
         <li>
-          <a class="nav-link" href="#">
+          <a class="nav-link" href="characters.html">
             <img class="nav-link__icon" src="assets/icons/menu-characters.svg" alt="">
             Characters
           </a>
@@ -380,7 +381,7 @@
         <img class="footer__logo" src="assets/icons/logo.svg" width="400" height="140" alt="Gabby's Dollhouse">
         <nav aria-label="Footer">
           <ul class="footer__links t-label-uppercase c-inverse">
-            <li><a href="#characters">Characters</a></li>
+            <li><a href="characters.html">Characters</a></li>
             <li><a href="#video">Watch</a></li>
             <li><a href="#">Music</a></li>
             <li><a href="#activities">Fun</a></li>

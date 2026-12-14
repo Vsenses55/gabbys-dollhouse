@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js page--sub">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Characters — Gabby's Dollhouse</title>
+  <meta name="description" content="Meet Gabby and her friends — Characters page prototype for Gabby's Dollhouse. Portfolio project by Orlando Antonio.">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/characters.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/bubbles.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== NAVIGATION (overlays the hero) ===================== -->
+  <header class="site-header" id="site-header">
+    <nav class="site-header__bar container" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Gabby's Dollhouse home">
+        <img src="assets/icons/logo.svg" alt="Gabby's Dollhouse" width="250" height="88">
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-bar" aria-label="Menu">
+        <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <ul class="menu-bar container" id="menu-bar">
+        <li>
+          <a class="nav-link" href="characters.html" aria-current="page">
+            <img class="nav-link__icon" src="assets/icons/menu-characters.svg" alt="">
+            Characters
+          </a>
+        </li>
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="dropdown-watch">
+            <img class="nav-link__icon" src="assets/icons/menu-watch.svg" alt="">
+            Watch
+            <img class="nav-link__caret nav-link__caret--idle" src="assets/icons/caret-blue.svg" alt="">
+            <img class="nav-link__caret nav-link__caret--active" src="assets/icons/caret-white.svg" alt="">
+          </button>
+          <ul class="dropdown" id="dropdown-watch" hidden>
+            <li><a href="#">Where to Watch</a></li>
+            <li><a href="#">Videos</a></li>
+            <li><a href="#">Episodes</a></li>
+          </ul>
+        </li>
+        <li>
+          <a class="nav-link" href="#">
+            <img class="nav-link__icon" src="assets/icons/menu-music.svg" alt="">
+            Music
+          </a>
+        </li>
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="dropdown-fun">
+            <img class="nav-link__icon" src="assets/icons/menu-fun.svg" alt="">
+            Fun
+            <img class="nav-link__caret nav-link__caret--idle" src="assets/icons/caret-blue.svg" alt="">
+            <img class="nav-link__caret nav-link__caret--active" src="assets/icons/caret-white.svg" alt="">
+          </button>
+          <ul class="dropdown" id="dropdown-fun" hidden>
+            <li><a href="#">Spin Master App</a></li>
+            <li><a href="#">Neon Wild</a></li>
+            <li><a href="#">Web Games</a></li>
+            <li><a href="#">Pinterest Board</a></li>
+            <li><a href="#">Birthday Call</a></li>
+            <li><a href="#">Printables</a></li>
+          </ul>
+        </li>
+        <li>
+          <a class="nav-link" href="#">
+            <img class="nav-link__icon" src="assets/icons/menu-events.svg" alt="">
+            Events
+          </a>
+        </li>
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="dropdown-grownups">
+            <img class="nav-link__icon" src="assets/icons/menu-grownups.svg" alt="">
+            Grown-Ups
+            <img class="nav-link__caret nav-link__caret--idle" src="assets/icons/caret-blue.svg" alt="">
+            <img class="nav-link__caret nav-link__caret--active" src="assets/icons/caret-white.svg" alt="">
+          </button>
+          <ul class="dropdown" id="dropdown-grownups" hidden>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Partners</a></li>
+            <li><a href="#">Subscribe</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <!-- ===================== PAGE HEADER (purple subpage theme) ===================== -->
+    <section class="section hero sub-hero" aria-labelledby="page-title">
+      <div class="art" aria-hidden="true">
+        <img class="art__item" src="assets/art/clouds-2.png" alt="" style="--l:43px;--t:54px;--w:150px" data-hide="mobile">
+        <img class="art__item" src="assets/art/cathouse-yellow-sun.png" alt="" style="--l:93px;--t:117px;--w:118px" data-hide="stacked">
+        <img class="art__item" src="assets/art/clouds-5.png" alt="" style="--l:-61px;--t:524px;--w:211px;--rot:-24.51deg" data-hide="mobile">
+        <img class="art__item" src="assets/art/clouds-5.png" alt="" style="--l:264px;--t:366px;--w:57px;--rot:173.42deg;--sy:-1" data-hide="tablet">
+        <img class="art__item" src="assets/art/clouds-4.png" alt="" style="--r:-120px;--t:-115px;--w:333px">
+        <img class="art__item" src="assets/art/saturn.png" alt="" style="--r:24px;--t:0px;--w:197px" data-hide="mobile">
+        <img class="art__item" src="assets/art/star-gold.png" alt="" style="--r:377px;--t:327px;--w:78px" data-hide="stacked">
+        <img class="art__item" src="assets/art/clouds-puffy.png" alt="" style="--r:174px;--t:460px;--w:288px" data-hide="stacked">
+        <img class="art__item" src="assets/art/star-blue.png" alt="" style="--r:255px;--t:570px;--w:78px" data-hide="stacked">
+        <img class="art__item" src="assets/art/star-gold.png" alt="" style="--r:111px;--t:625px;--w:44px" data-hide="mobile">
+      </div>
+      <div class="page-header container" data-reveal>
+        <div class="page-header__icon" aria-hidden="true"><img src="assets/icons/menu-characters.svg" alt=""></div>
+        <div class="page-header__text">
+          <h1 class="t-h1 c-inverse" id="page-title">CHARACTERS</h1>
+          <p class="t-body-lg c-inverse">Get to know Gabby and her friends!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHARACTER GRID (built from js/characters.js) ===================== -->
+    <section class="section char-grid" aria-label="All characters" data-bubbles>
+      <div class="art" aria-hidden="true">
+        <img class="art__item" src="assets/art/star-gold-r.png" alt="" style="--l:132px;--t:483px;--w:57px;--rot:-26.88deg" data-hide="tablet">
+        <img class="art__item" src="assets/art/star-blue-small.png" alt="" style="--l:92px;--t:689px;--w:75px" data-hide="tablet">
+        <img class="art__item" src="assets/art/musical-notes-1.png" alt="" style="--l:-10px;--t:1296px;--w:298px;--rot:-17.19deg" data-hide="tablet">
+        <img class="art__item" src="assets/art/clouds.png" alt="" style="--r:144px;--t:1136px;--w:213px;--rot:-164.4deg;--sy:-1" data-hide="tablet">
+        <img class="art__item" src="assets/art/musical-notes-2.png" alt="" style="--r:116px;--t:1321px;--w:313px;--rot:20.8deg" data-hide="tablet">
+        <img class="art__item" src="assets/art/bubble.png" alt="" style="--l:283px;--t:2026px;--w:113px;--rot:90deg" data-hide="tablet">
+        <img class="art__item" src="assets/art/stars-m.png" alt="" style="--l:273px;--t:2045px;--w:25px;--rot:-16.63deg" data-hide="tablet">
+        <img class="art__item" src="assets/art/fish.png" alt="" style="--l:343px;--t:2100px;--w:71px" data-hide="tablet">
+      </div>
+      <ul class="char-grid__list container" data-character-grid></ul>
+    </section>
+  </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="section site-footer" id="footer">
+      <div class="art" aria-hidden="true">
+        <img class="art__item" src="assets/art/star-gold.png" alt="" style="--l:200px;--t:185px;--w:47px" data-hide="mobile">
+        <img class="art__item" src="assets/art/clouds-2.png" alt="" style="--l:422px;--t:135px;--w:146px" data-hide="tablet">
+        <img class="art__item" src="assets/art/star-gold.png" alt="" style="--l:485px;--t:228px;--w:83px" data-hide="tablet">
+        <img class="art__item" src="assets/art/star-blue-small.png" alt="" style="--l:328px;--t:311px;--w:36px" data-hide="tablet">
+        <img class="art__item" src="assets/art/star-gold.png" alt="" style="--l:92px;--t:389px;--w:52px" data-hide="mobile">
+        <img class="art__item" src="assets/art/clouds-puffy.png" alt="" style="--l:-21px;--t:520px;--w:443px" data-hide="mobile">
+        <img class="art__item" src="assets/art/clouds-puffy.png" alt="" style="--r:145px;--t:23px;--w:273px" data-hide="mobile">
+        <img class="art__item" src="assets/art/star-blue-small.png" alt="" style="--r:233px;--t:236px;--w:57px" data-hide="mobile">
+        <img class="art__item" src="assets/art/star-blue-small.png" alt="" style="--r:118px;--t:424px;--w:48px" data-hide="mobile">
+        <!-- mobile only: clouds tucked along the bottom edge, below the footer content -->
+        <img class="art__item art__item--bottom" src="assets/art/clouds-puffy.png" alt="" style="--l:-60px;--b:-34px;--w:260px" data-only="mobile">
+        <img class="art__item art__item--bottom" src="assets/art/clouds-puffy.png" alt="" style="--r:-70px;--b:-44px;--w:240px" data-only="mobile">
+        <img class="art__item art__item--bottom" src="assets/art/star-blue-small.png" alt="" style="--r:120px;--b:96px;--w:38px" data-only="mobile">
+      </div>
+      <div class="footer__inner container" data-reveal>
+        <img class="footer__logo" src="assets/icons/logo.svg" width="400" height="140" alt="Gabby's Dollhouse">
+        <nav aria-label="Footer">
+          <ul class="footer__links t-label-uppercase c-inverse">
+            <li><a href="characters.html">Characters</a></li>
+            <li><a href="#video">Watch</a></li>
+            <li><a href="#">Music</a></li>
+            <li><a href="#activities">Fun</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#">Grown-Ups</a></li>
+          </ul>
+        </nav>
+        <ul class="footer__social">
+          <li><a href="#" aria-label="Facebook"><img src="assets/icons/social-facebook.svg" alt=""></a></li>
+          <li><a href="#" aria-label="YouTube"><img src="assets/icons/social-youtube.svg" alt="" style="height:24px"></a></li>
+          <li><a href="#" aria-label="Instagram"><img src="assets/icons/social-instagram.svg" alt=""></a></li>
+          <li><a href="#" aria-label="X"><img src="assets/icons/social-x.svg" alt="" style="height:26px"></a></li>
+          <li><a href="#" aria-label="Pinterest"><img src="assets/icons/social-pinterest.svg" alt=""></a></li>
+        </ul>
+        <div class="footer__fineprint t-body-sm c-inverse">
+          <p>@2024 Dreamworks Animation All Rights Reserved.</p>
+          <ul class="footer__legal">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">CA Notice</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Youtube Terms of Service</a></li>
+            <li><a href="#">Google Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>

@@ -105,42 +105,16 @@
   });
 
   // ---------------------------------------------------------------------------
-  // Character carousel — data-driven: add a character here and it appears in the
-  // spotlight rotation and the cast row automatically.
+  // Character carousel — data lives in js/characters.js (GD_CHARACTERS), shared
+  // with the Characters page. GD_CAROUSEL picks who appears here, in order.
   // ---------------------------------------------------------------------------
-  const CHARACTERS = [
-    {
-      id: 'cakey-cake',
-      name: 'Cakey Cake',
-      image: 'assets/img/characters/cakey-cake.webp',
-      alt: 'Cakey Cat, a smiling kitty cupcake with rainbow sprinkles',
-      bio: 'Half kitty, half cupcake, Cakey Cat is the easily-excitable cupcake in the kitchen! Spunky yet sensitive, Cakey can go from super happy to really worried in the blink of an eye. Keep an eye out for his sprinkles, because they’ll let you know exactly what he’s feeling.',
-    },
-    {
-      id: 'mercat',
-      name: 'MerCat',
-      image: 'assets/img/characters/mercat.webp',
-      alt: 'MerCat, a mint-green mermaid kitty with a sparkly scaled tail',
-      bio: 'MerCat believes there’s nothing more important than feeling good, looking good, and doing good. As the resident scientist, she can always be found in the bathroom and in the middle of a “spa science” experiment trying to find a cure or solution.',
-    },
-    {
-      id: 'pandy-paws',
-      name: 'Pandy Paws',
-      image: 'assets/img/characters/pandy-paws.webp',
-      alt: 'Pandy Paws, a white and black panda-cat with a striped bag',
-      bio: 'Pandy Paws (part panda, part cat of course), is Gabby’s best stuffed animal friend. Always up for adventures, hugs, or snacks, he’s the perfect cat to get into all sorts of mischief with! But watch out...he may just surprise you with a HUG ATTACK! He makes a pretty good snuggle buddy, so don’t worry too much.',
-    },
-    {
-      id: 'baby-box',
-      name: 'Baby Box',
-      image: 'assets/img/characters/baby-box.webp',
-      alt: 'Baby Box, a cardboard box kitty in a yellow heart dress',
-      bio: 'Baby Box is inventive, hardworking, and creative. Whenever there’s a problem, this resourceful cat can always be counted on to create or invent just the thing to save the day!',
-    },
-  ];
+  const CHARACTERS = (window.GD_CAROUSEL || [])
+    .map((id) => (window.GD_CHARACTERS || []).find((c) => c.id === id))
+    .filter((c) => c && c.image && c.bio)
+    .map((c) => ({ ...c, name: c.carouselName || c.name }));
 
   const section = document.getElementById('characters');
-  if (section) {
+  if (section && CHARACTERS.length) {
     const stage = section.querySelector('[data-feature]');
     const featureImg = section.querySelector('[data-feature-img]');
     const featureName = section.querySelector('[data-feature-name]');
