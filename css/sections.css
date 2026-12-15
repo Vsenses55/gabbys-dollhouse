@@ -151,14 +151,29 @@
   overflow: hidden;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
+/* Each cat peeks in from an edge of its pill at its own angle (Figma transforms,
+   set per icon in the HTML: --x/--y = top-left corner, --rot, --w).
+   --a keeps it glued to the right edge when the pill is taller than 47px (mobile). */
 .nav-link__icon {
   position: absolute;
-  left: var(--px-4);
-  top: var(--px-4);
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  object-position: left top;
+  left: var(--x, 8px);
+  top: calc(var(--y, 7px) + (100% - 47px) * var(--a, 1));
+  width: var(--w, 33.89px);
+  height: auto;
+  max-width: none;
+  transform-origin: 0 0;
+  transform: rotate(var(--rot, 0deg));
+  pointer-events: none;
+}
+/* Hover: ducks back out along its own angle, then pops back in with a bounce */
+.nav-link:hover .nav-link__icon {
+  animation: nav-peek 0.6s cubic-bezier(.3, 1.2, .5, 1);
+}
+@keyframes nav-peek {
+  0%   { transform: rotate(var(--rot, 0deg)) translateY(0); }
+  30%  { transform: rotate(var(--rot, 0deg)) translateY(60%); }
+  70%  { transform: rotate(var(--rot, 0deg)) translateY(-12%); }
+  100% { transform: rotate(var(--rot, 0deg)) translateY(0); }
 }
 .nav-link__caret { width: 14px; height: 13px; }
 .nav-link__caret--active { display: none; }
