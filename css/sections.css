@@ -757,12 +757,28 @@
   border-radius: var(--radius-lg);
 }
 .page-header__icon img {
+  /* Figma: cat 143×172, rotated 27.28° clockwise around its top-left corner at (62, 9).
+     Percentages of the 200×173 tile so the mobile tile scales with it. */
   position: absolute;
-  left: -6px;
-  top: 16px;
-  width: 196px;
+  left: 31.02%;
+  top: 5.14%;
+  width: 71.48%;
   height: auto;
   max-width: none;
+  transform-origin: 0 0;
+  transform: rotate(27.28deg);
+}
+/* Peek-in: slides up along its own tilt (translate runs in the rotated frame), with a little overshoot */
+.page-header__icon img {
+  animation: cat-peek 0.9s cubic-bezier(.3, 1.45, .55, 1) 0.35s both;
+}
+.page-header__icon:hover img {
+  transform: rotate(27.28deg) translateY(-6%);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1.2);
+}
+@keyframes cat-peek {
+  from { transform: rotate(27.28deg) translateY(105%); }
+  to   { transform: rotate(27.28deg) translateY(0); }
 }
 .page-header__text {
   display: flex;
@@ -830,7 +846,6 @@
   .sub-hero { padding: 188px 0 var(--px-32); }
   .page-header { flex-direction: column; gap: var(--px-16); }
   .page-header__icon { width: 140px; height: 121px; }
-  .page-header__icon img { left: -4px; top: 11px; width: 137px; }
   .page-header__text { gap: var(--px-8); }
   .char-grid { padding-bottom: var(--px-48); }
   .char-grid__list { row-gap: var(--px-16); }
