@@ -89,10 +89,10 @@ window.GD_CHARACTERS = [
     cardBio: 'Baby Box is inventive, hardworking, and creative. Whenever there’s a problem, this resourceful cat can always be counted on to create or invent just...',
   },
   {
-    id: 'marty',
-    name: 'Marty the Party Cat',
-    cardImage: 'assets/img/characters/fpo/marty.webp',
-    alt: 'Marty the Party Cat, a stretchy cat with long arms and legs and wheeled sneakers',
+    id: 'mama-box',
+    name: 'Mama Box',
+    cardImage: 'assets/img/characters/fpo/mama-box.webp',
+    alt: 'Mama Box, a cardboard box kitty in a yellow heart dress',
     cardBio: 'Marty the Party Cat is an exuberant goofball with long arms and legs that can stretch and wheels that pop out of his sneakers. His big heart and ability...',
   },
 ];
