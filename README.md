@@ -11,7 +11,9 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 ## Structure
 
 ```
-index.html          one page, 9 sections in Figma order
+index.html          homepage, 9 sections in Figma order
+characters.html     Characters landing (purple subpage theme, cards built from js/characters.js)
+watch.html          Where to Watch (Netflix feature, other platforms, Videos/Episodes promos)
 css/tokens.css      design tokens: primitives → semantic → typography/radius (+ mobile mode)
 css/base.css        reset, typography role classes (.t-h1 … .t-overline), colour roles, .container, .btn
 css/sections.css    section backgrounds, art slots, components and each section's layout
@@ -64,4 +66,5 @@ Every section has an `.art` layer (`aria-hidden`, doesn't block clicks). Items a
 - **Dropdown items** come from the Figma Resources page: Watch = Where to Watch / Videos / Episodes, Fun = 6 items, Grown-Ups = Shop / Partners / Subscribe. On desktop the menus open on hover or click. On smaller screens they open on tap.
 - **Bubbles:** a separate bubble animation will be added later, so the bubble artwork from the Figma background isn't included.
 - **Character carousel:** data-driven. The `CHARACTERS` list in `js/main.js` holds each character's name, image, alt text and bio. Add an entry there and it joins the rotation automatically.
+- **Where to Watch:** Figma frame `11:13136` (desktop) and `302:5399` (mobile feature). Below 1024px the wide Netflix banner becomes the portrait mobile card, because the message and the car don't fit side by side. The background gradient is sampled from this frame. The Netflix button pink (`#F067A6`) is `--control-rose`; white on it is about 3:1, the same contrast caveat as the blue buttons. The platform row is 816px wide instead of 756px so the Montserrat button labels fit on one line.
 - **Image resolution:** assets were exported at 1×. Re-export the content imagery at 2× for retina before final deployment.

@@ -180,13 +180,15 @@
 
 .nav-link:hover,
 .nav-link[aria-expanded="true"],
-.nav-link[aria-current="page"] {
+.nav-link[aria-current] {
   background: var(--control-navigation-active);
   color: var(--text-inverse);
 }
 .nav-link:hover .nav-link__caret--idle,
+.nav-link[aria-current] .nav-link__caret--idle,
 .nav-link[aria-expanded="true"] .nav-link__caret--idle { display: none; }
 .nav-link:hover .nav-link__caret--active,
+.nav-link[aria-current] .nav-link__caret--active,
 .nav-link[aria-expanded="true"] .nav-link__caret--active { display: block; }
 .nav-link:not([aria-expanded="true"]) .nav-link__caret--active { transform: rotate(180deg); } /* white caret asset points up (open state) */
 
@@ -750,9 +752,6 @@
   --bkg-sub-grid: linear-gradient(180deg, #9a6ce5 0%, #c786ec 17%, #fea7f5 40%, #dc8ef1 63%, #ae6eeb 92%, #a266ea 100%);
   --bkg-footer:   linear-gradient(180deg, #a266ea 0%, #8955e9 62%, #7d4be6 100%);
 }
-@media (min-width: 1240px) {
-  .page--sub .site-header { padding-top: 66px; }   /* nav sits 20px lower on subpages in Figma */
-}
 
 /* Page header: icon tile + title */
 .sub-hero { z-index: 2; padding: 323px 0 53px; }   /* above the grid so its clouds can overlap down */
@@ -780,21 +779,33 @@
   width: 71.48%;
   height: auto;
   max-width: none;
+  --tilt: 27.28deg;
   transform-origin: 0 0;
-  transform: rotate(27.28deg);
+  transform: rotate(var(--tilt));
 }
-/* Peek-in: slides up along its own tilt (translate runs in the rotated frame), with a little overshoot */
+/* Peek-in: slides in along its own angle (translate runs in the rotated frame), with a little overshoot */
 .page-header__icon img {
   animation: cat-peek 0.9s cubic-bezier(.3, 1.45, .55, 1) 0.35s both;
 }
 .page-header__icon:hover img {
-  transform: rotate(27.28deg) translateY(-6%);
+  transform: rotate(var(--tilt)) translateY(-6%);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1.2);
 }
 @keyframes cat-peek {
-  from { transform: rotate(27.28deg) translateY(105%); }
-  to   { transform: rotate(27.28deg) translateY(0); }
+  from { transform: rotate(var(--tilt)) translateY(105%); }
+  to   { transform: rotate(var(--tilt)) translateY(0); }
 }
+/* Where to Watch: Figma 105×130 cat hanging upside down from the top edge, centred (+1.5px) */
+.page-header__icon--watch img {
+  --tilt: 180deg;
+  left: calc(50% + 0.75% - 26.25%);
+  top: 0;
+  width: 52.5%;
+  transform-origin: 50% 50%;
+  /* it hangs from the top edge, so no overshoot or hover nudge: either would open a gap above it */
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+.page-header__icon--watch:hover img { transform: rotate(var(--tilt)); }
 .page-header__text {
   display: flex;
   flex-direction: column;
@@ -868,6 +879,148 @@
   .char-card__img { aspect-ratio: 392 / 340; }
   .char-card__img img { width: 56%; margin-top: 4%; }
   .char-card__body { padding: 92px var(--px-24) var(--px-40); }
+}
+
+/* ==========================================================================
+   Where to Watch (watch.html) — Figma "WHERE TO WATCH" + mobile "Watch Feature"
+   ========================================================================== */
+/* Gradient sampled from the Watch frame: purple hero → pink by the banner, stays pink into the footer */
+.page--watch {
+  --bkg-watch:  linear-gradient(180deg, #9a6ce5 0%, #c494f0 13%, #fca6f5 40%, #f6a1f5 75%, #ec9bf3 100%);
+  --bkg-footer: linear-gradient(180deg, #ec9bf3 0%, #df91f2 35%, #d68bf1 100%);
+}
+.watch-body { --bkg: var(--bkg-watch); padding: 31px 0 87px; }
+
+/* White panel: Netflix banner + "also available on" */
+.watch-feature {
+  --container-max: 1021px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--px-24);
+  padding: 18px 18px 36px;
+  background: var(--surface-default);
+  border-radius: var(--radius-5xl);
+}
+.watch-feature__banner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 376px;
+  display: flex;
+  align-items: center;
+  padding: 40px clamp(40px, 10%, 100px);
+  overflow: hidden;
+  border-radius: var(--radius-4xl);
+  background: #31d6ea;           /* sky colour while the image loads */
+}
+.watch-feature__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center; /* keep the car in view as the banner narrows */
+}
+.watch-feature__msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.watch-feature__logo { width: 360px; height: auto; }
+.watch-feature__callout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #845b95;                /* Figma literal (NOW PLAYING), not a token */
+  white-space: nowrap;
+}
+.watch-feature__callout img { width: 108px; height: 29px; }
+.watch-feature__divider { width: 3px; height: 29px; background: #e82c2a; }
+.watch-feature__title { text-align: center; }
+
+.platforms {
+  width: min(100%, 816px);     /* Figma 756; the site's Montserrat button label is a touch wider than Figma's */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--px-36);
+}
+.platform { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; }
+.platform__logo { flex: none; width: 100px; display: flex; justify-content: center; }
+.platform__logo img[src*="hulu"]   { width: 60px; height: auto; }
+.platform__logo img[src*="nickjr"] { width: 53px; height: auto; }
+.platform__logo img[src*="amazon"] { width: 70px; height: auto; }
+
+/* Videos / Episodes promo cards */
+.promo-grid {
+  --container-max: 1228px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 50px;
+}
+.promo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  padding: 8px 11px 27px;
+  background: var(--surface-default);
+  border-radius: var(--radius-3xl);
+  transition: transform .25s ease;
+}
+.promo-card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 578 / 319;
+  overflow: hidden;
+  border-radius: calc(var(--radius-3xl) - 6px);
+}
+.promo-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.promo-card__label {
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 28.43px;            /* Figma title/Heading 05 */
+  line-height: 32px;
+  letter-spacing: -1px;
+}
+.promo-card:hover { transform: translateY(-4px); }
+.promo-card:hover .promo-card__media img { transform: scale(1.04); }
+
+@media (max-width: 1099px) {
+  /* inner radius is bigger than the panel's mobile token, so the panel follows the banner */
+  .watch-feature { border-radius: calc(var(--radius-4xl) + 18px); }
+}
+/* Tablet + mobile: the wide banner can't hold the message and the car side by side,
+   so it becomes the Figma mobile portrait card (393×600): art on top, message at the bottom */
+@media (max-width: 1023px) {
+  .watch-feature { --container-max: 460px; }
+  .watch-feature__banner {
+    min-height: 0;
+    aspect-ratio: 393 / 600;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .watch-feature__bg { object-position: center top; }
+  .watch-feature__logo { width: min(297px, 100%); }
+  .platforms { flex-direction: column; align-items: center; gap: var(--px-16); }
+  .platform { flex: none; }
+}
+@media (max-width: 767px) {
+  .watch-body { padding: var(--px-24) 0 var(--px-48); }
+  .watch-feature { padding: 12px 12px 28px; gap: var(--px-20); border-radius: calc(var(--radius-4xl) + 12px); }
+  .promo-grid { grid-template-columns: 1fr; gap: var(--px-20); margin-top: var(--px-32); }
+  .promo-card { gap: var(--px-16); padding: 6px 8px 20px; }
+  .promo-card__label { font-size: 22px; line-height: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -36,6 +36,7 @@
   --color-neutral-gray: #727274;
   --color-neutral-gray-2: #727274; /* authored slightly differently in Figma; kept separate */
   --color-cyan-soft: #c7eef8;
+  --color-brilliant-rose: #f067a6;
 
   /* ---------- 2. Semantic color ---------- */
   --surface-default: var(--color-neutral-white);
@@ -46,6 +47,7 @@
   --surface-container-start: var(--color-neutral-white);
   --surface-container-end: var(--color-cyan-tint);
   --control-primary: var(--color-cyan-bright);
+  --control-rose: var(--color-brilliant-rose);
   --control-navigation-active: var(--color-cyan-bright);
   --control-navigation-muted: var(--color-cyan-muted);
   --text-primary: var(--color-blue-strong);

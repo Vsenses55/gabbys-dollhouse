@@ -107,6 +107,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   white-space: nowrap;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
+.btn--rose { background: var(--control-rose); color: #f5f5f5; } /* Figma Button Netflix */
 .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
 
