@@ -80,8 +80,16 @@
 .panel-wrap > .art { z-index: 2; }
 .panel-wrap > .art--back { z-index: 0; }
 
-/* data-hide levels: laptop ≤1439, stacked ≤1239 (hero stacks, nav collapses),
-   tablet ≤1023, mobile ≤767. Each level also hides everything above it. */
+/* data-hide levels: wide ≤1599, laptop ≤1439, stacked ≤1239 (hero stacks, nav collapses),
+   tablet ≤1023, mobile ≤767. Each level also hides everything above it.
+   data-hide-menu: hidden only while the full menu bar is up but the screen is too narrow
+   for art beside it (1240–1599); it comes back once the menu collapses. */
+@media (min-width: 1240px) and (max-width: 1599px) {
+  .art__item[data-hide-menu] { display: none; }
+}
+@media (max-width: 1599px) {
+  .art__item[data-hide="wide"] { display: none; }
+}
 @media (max-width: 1439px) {
   .art__item[data-hide="laptop"] { display: none; }
 }
@@ -90,7 +98,7 @@
 }
 @media (max-width: 1023px) {
   .art__item { width: calc(var(--w) * 0.7); }
-  .art__item[data-hide="tablet"], .art__item[data-hide="stacked"], .art__item[data-hide="laptop"] { display: none; }
+  .art__item[data-hide="tablet"], .art__item[data-hide="stacked"], .art__item[data-hide="laptop"], .art__item[data-hide="wide"] { display: none; }
 }
 @media (max-width: 767px) {
   .art__item { width: calc(var(--w) * 0.5); }
@@ -724,6 +732,9 @@
   z-index: 0;
   pointer-events: none;
   opacity: 1;
+  /* soft top and bottom edges, so a bubble never shows a hard cut where the section ends */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
 }
 
 @media (max-width: 767px) {
@@ -788,7 +799,7 @@
 .page--sub .art__item[style*="--c"] { left: clamp(0px, calc(50% + var(--c)), calc(100% - var(--w))); }
 
 /* Page header: icon tile + title */
-.sub-hero { z-index: 2; padding: 323px 0 53px; }   /* above the grid so its clouds can overlap down */
+.sub-hero { padding: 323px 0 53px; }   /* its art may run down into the next section, behind that section's panels */
 .page-header {
   display: flex;
   align-items: center;

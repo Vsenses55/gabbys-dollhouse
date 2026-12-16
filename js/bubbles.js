@@ -107,7 +107,7 @@ async function init(host) {
   function reset(b, initial) {
     b.size = rand(10, isSmall() ? 28 : 40) * pxToWorld(); // radius in CSS px, so size is the same in any section height
     b.x = rand(-viewW / 2, viewW / 2);
-    b.y = initial ? rand(-viewH / 2, viewH / 2) : -viewH / 2 - b.size - rand(0, 1.5);
+    b.y = initial ? rand(-viewH / 2, viewH / 2) : -viewH / 2 + b.size + rand(0, viewH * 0.08); // born inside the section, so it never slides in through the edge
     b.speed = rand(0.35, 0.8);
     b.drift = rand(0.2, 0.6);
     b.phase = rand(0, Math.PI * 2);
