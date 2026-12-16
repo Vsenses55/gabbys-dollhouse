@@ -743,15 +743,49 @@
 }
 
 /* ==========================================================================
-   Subpages (Characters) — html.page--sub
-   Same structure as the homepage, purple theme. Stops sampled from the
-   Character Landing frame's background; each band ends where the next starts.
+   Subpages — html.page--sub (Characters, Where to Watch, and every subpage after)
+   One purple background for all subpages, sampled from the Character Landing
+   frame. Unlike the homepage, it sits behind the whole <main> instead of
+   per section, so:
+     - colours land at the same distance from the top on every subpage
+       (purple through the header, lilac by ~1000px, pink at ~1625px);
+     - the fade back to purple is pinned to the footer, so every subpage
+       ends in the same purple footer. On a page too short to reach full
+       pink, that fade simply starts earlier (never before the lilac point);
+     - the star texture and the art can run across section edges without
+       being cut off.
    ========================================================================== */
 .page--sub {
-  --bkg-hero:     linear-gradient(180deg, #7154de 0%, #7a59df 45%, #9a6ce5 100%);
-  --bkg-sub-grid: linear-gradient(180deg, #9a6ce5 0%, #c786ec 17%, #fea7f5 40%, #dc8ef1 63%, #ae6eeb 92%, #a266ea 100%);
-  --bkg-footer:   linear-gradient(180deg, #a266ea 0%, #8955e9 62%, #7d4be6 100%);
+  --sub-top: linear-gradient(180deg,
+      #7154de 0, #7a59df 247px, #9a6ce5 549px, #c786ec 1007px, #fea7f5 1626px, #fea7f5 100%);
+  --sub-fade: linear-gradient(180deg,
+      rgb(254 167 245 / 0) 0%, #dc8ef1 38.3%, #ae6eeb 86.7%, #a266ea 100%);
+  --sub-fade-h: min(1615px, calc(100% - 1007px));
+  --bkg-footer: linear-gradient(180deg, #a266ea 0%, #8955e9 62%, #7d4be6 100%);
 }
+.page--sub main {
+  position: relative;
+  isolation: isolate;
+  background:
+    var(--sub-fade) left bottom / 100% var(--sub-fade-h) no-repeat,
+    var(--sub-top);
+}
+.page--sub main::before { /* Bkg_Stars texture, full size: it fades out on its own */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(56.25vw, 945px);
+  z-index: -1;
+  background: url("../assets/art/bkg-stars.png") center top / max(100%, 1680px) auto no-repeat;
+  opacity: 0.375;
+  pointer-events: none;
+}
+.page--sub main > .section { --bkg: transparent; }
+.page--sub .hero::before { display: none; }
+/* Art placed from the centre (--c) never runs past the screen edge on narrower screens */
+.page--sub .art__item[style*="--c"] { left: clamp(0px, calc(50% + var(--c)), calc(100% - var(--w))); }
 
 /* Page header: icon tile + title */
 .sub-hero { z-index: 2; padding: 323px 0 53px; }   /* above the grid so its clouds can overlap down */
@@ -815,7 +849,7 @@
 }
 
 /* Character grid */
-.char-grid { --bkg: var(--bkg-sub-grid); padding-bottom: 103px; }
+.char-grid { padding-bottom: 103px; }
 .char-grid__list {
   --container-max: 1224px;
   display: flex;
@@ -884,12 +918,7 @@
 /* ==========================================================================
    Where to Watch (watch.html) — Figma "WHERE TO WATCH" + mobile "Watch Feature"
    ========================================================================== */
-/* Gradient sampled from the Watch frame: purple hero → pink by the banner, stays pink into the footer */
-.page--watch {
-  --bkg-watch:  linear-gradient(180deg, #9a6ce5 0%, #c494f0 13%, #fca6f5 40%, #f6a1f5 75%, #ec9bf3 100%);
-  --bkg-footer: linear-gradient(180deg, #ec9bf3 0%, #df91f2 35%, #d68bf1 100%);
-}
-.watch-body { --bkg: var(--bkg-watch); padding: 31px 0 87px; }
+.watch-body { padding: 31px 0 87px; }
 
 /* White panel: Netflix banner + "also available on" */
 .watch-feature {
