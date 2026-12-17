@@ -442,7 +442,7 @@
   flex-direction: column;
   align-items: center;
   padding-bottom: var(--px-24);
-  background: var(--surface-default);
+  background: var(--surface-container);   /* rule: all content containers share this fill */
   border-radius: var(--radius-3xl);
   text-align: center;
 }
@@ -456,14 +456,6 @@
   overflow: hidden;
 }
 .video-player img { width: 100%; height: 100%; object-fit: cover; }
-.video-player::after { /* inner glow from Figma */
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 50px 0 rgba(118, 228, 255, 0.7);
-  pointer-events: none;
-}
 .video-player__play {
   position: absolute;
   left: 50%;
@@ -852,7 +844,12 @@
 }
 .page-header__icon--watch:hover img { transform: rotate(var(--tilt)); }
 /* Music: Figma 122×147 cat tilted 17.69° clockwise, top-left corner at (31.7, 22.8) of the 200×173 tile */
-.page-header__icon--music img { --tilt: 17.69deg; left: 15.84%; top: 13.18%; width: 61.06%; }
+.page-header__icon--music img {
+  --tilt: 17.69deg; left: 15.84%; top: 13.18%; width: 61.06%;
+  /* its bottom edge sits just below the tile, so it eases in with no overshoot or hover nudge */
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+.page-header__icon--music:hover img { transform: rotate(var(--tilt)); }
 .page-header__sub { max-width: 452px; }
 .page-header__text {
   display: flex;
@@ -907,7 +904,7 @@
   align-items: center;
   gap: var(--px-16);
   padding: 104px var(--px-32) 54px;
-  background: var(--surface-default);
+  background: var(--surface-container);   /* rule: all content containers share this fill */
   border-radius: var(--radius-4xl);   /* 100 desktop / 50 mobile */
   text-align: center;
 }
@@ -944,7 +941,7 @@
   align-items: center;
   gap: var(--px-24);
   padding: 18px 18px 36px;
-  background: var(--surface-default);
+  background: var(--surface-container);   /* rule: all content containers share this fill */
   border-radius: var(--radius-5xl);
 }
 .watch-feature__banner {
@@ -1016,7 +1013,7 @@
   gap: 24px;
   height: 100%;
   padding: 8px 11px 27px;
-  background: var(--surface-default);
+  background: var(--surface-container);   /* rule: all content containers share this fill */
   border-radius: var(--radius-3xl);
   transition: transform .25s ease;
 }
@@ -1081,7 +1078,7 @@
   align-items: center;
   gap: var(--px-36);
   padding: 24px 28px 48px;
-  background: var(--surface-default);
+  background: var(--surface-container);   /* rule: all content containers share this fill */
   border-radius: var(--radius-5xl);
 }
 .player { width: 100%; overflow: hidden; border-radius: var(--radius-4xl); }
@@ -1176,7 +1173,7 @@
   margin-top: 84px;
   padding: 30px 29px 58px;
   border-radius: var(--radius-5xl);
-  background: linear-gradient(74.69deg, #fff 1.25%, #d7fbff 99.54%);
+  background: var(--surface-container);
   text-align: center;
 }
 .video-card__media {
@@ -1223,8 +1220,11 @@
 }
 @media (max-width: 767px) {
   .music-body { padding: var(--px-24) 0 var(--px-48); }
-  .video-card { margin-top: var(--px-32); padding: 12px 12px 28px; border-radius: calc(var(--radius-4xl) + 12px); }
-  .video-card__title { margin-top: 28px; }
+  /* same corners and frame as the homepage trailer card on mobile */
+  .video-card { margin-top: var(--px-32); padding: var(--px-16) var(--px-16) var(--px-24); border-radius: var(--radius-3xl); }
+  .video-card__media { border-radius: calc(var(--radius-3xl) - var(--px-16)); }
+  .video-card__play { width: 80px; }
+  .video-card__title { margin-top: 24px; }
   .video-card__artist { margin-top: 14px; }
 }
 
