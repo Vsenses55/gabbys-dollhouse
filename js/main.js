@@ -44,9 +44,9 @@
     el.addEventListener('animationend', () => el.classList.remove('is-swaying'));
   });
 
-  // Placeholder menu links (href="#") go nowhere for now — stop them jumping to the
-  // top of the page. Give a link a real URL later and it works normally.
-  header.addEventListener('click', (e) => {
+  // Placeholder links (href="#": menu items, buttons, cards) go nowhere for now — stop them
+  // jumping to the top of the page. Give a link a real URL later and it works normally.
+  document.addEventListener('click', (e) => {
     if (e.target.closest('a[href="#"]')) e.preventDefault();
   });
 

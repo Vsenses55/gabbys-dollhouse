@@ -851,6 +851,9 @@
   animation-timing-function: cubic-bezier(.2, .8, .2, 1);
 }
 .page-header__icon--watch:hover img { transform: rotate(var(--tilt)); }
+/* Music: Figma 122×147 cat tilted 17.69° clockwise, top-left corner at (31.7, 22.8) of the 200×173 tile */
+.page-header__icon--music img { --tilt: 17.69deg; left: 15.84%; top: 13.18%; width: 61.06%; }
+.page-header__sub { max-width: 452px; }
 .page-header__text {
   display: flex;
   flex-direction: column;
@@ -1061,6 +1064,168 @@
   .promo-grid { grid-template-columns: 1fr; gap: var(--px-20); margin-top: var(--px-32); }
   .promo-card { gap: var(--px-16); padding: 6px 8px 20px; }
   .promo-card__label { font-size: 22px; line-height: 26px; }
+}
+
+/* ==========================================================================
+   Music (music.html) — Figma "MUSIC" + "Music Feature" (desktop / mobile).
+   Design only: nothing plays; js/music.js moves the highlighted song.
+   ========================================================================== */
+.music-body { padding: 33px 0 33px; }
+
+.music-feature {
+  --container-max: 963px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--px-36);
+  padding: 24px 28px 48px;
+  background: var(--surface-default);
+  border-radius: var(--radius-5xl);
+}
+.player { width: 100%; overflow: hidden; border-radius: var(--radius-4xl); }
+.player__bar {
+  display: grid;
+  grid-template-columns: 382px 1fr auto;   /* Figma: first column 462px including the 80px inset */
+  align-items: center;
+  min-height: 86px;
+  padding: var(--px-24) 80px;
+  background: #6b6bd7;                     /* Figma literal (player bar) */
+  color: #fff;
+}
+.player__label,
+.track__title {
+  font-size: var(--type-h6-size);
+  line-height: var(--type-h6-lh);
+  font-weight: var(--type-h6-weight);
+  letter-spacing: var(--type-h6-track);
+  text-box: trim-both cap alphabetic;
+}
+.player__controls { display: flex; align-items: center; gap: var(--px-16); }
+.player__btn {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1.4);
+}
+.player__btn:hover { transform: scale(1.12); }
+.player__btn:active { transform: scale(.92); }
+.player__btn--next img { transform: scaleX(-1); }   /* same art as Previous, flipped (as in Figma) */
+
+.player__list {
+  min-height: 241px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--px-24);
+  padding: 30px 80px;
+  background: #86eefa;                     /* Figma literal (player list) */
+}
+.track {
+  display: grid;
+  grid-template-columns: 382px 1fr;
+  align-items: baseline;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #59526e;                          /* Figma literal (song text) */
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.track__artist {
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-lh);
+  text-box: trim-both cap alphabetic;
+}
+.track.is-active { color: var(--color-neutral-10, #486284); }  /* Figma Neutral/10 (the current song) */
+.track:hover { color: var(--text-primary); }
+.track:focus-visible, .player__btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.track.is-active .track__title::before {   /* small "now playing" dot */
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 10px 2px -18px;
+  border-radius: 50%;
+  background: #6b6bd7;
+}
+
+.music-feature__platforms { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--px-24); }
+.music-feature__title { text-align: center; }
+.platforms--music { width: 100%; gap: var(--px-24); }
+.platforms--music .platform { flex: none; gap: var(--px-8); }
+.platforms--music .platform__logo { width: 135px; }
+.platform__logo img[src*="spotify"]     { width: 109px; height: auto; }
+.platform__logo img[src*="apple-music"] { width: 120px; height: auto; }
+.platform__logo img[src*="youtube"]     { width: 107px; height: auto; }
+
+/* Featured video card */
+.video-card {
+  --container-max: 1420px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 84px;
+  padding: 30px 29px 58px;
+  border-radius: var(--radius-5xl);
+  background: linear-gradient(74.69deg, #fff 1.25%, #d7fbff 99.54%);
+  text-align: center;
+}
+.video-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1362 / 766;
+  overflow: hidden;
+  border-radius: calc(var(--radius-5xl) - 28px);
+  background: #1d1d1d;
+}
+.video-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.video-card__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(72px, 10.4%, 142px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1.4);
+}
+.video-card__media:hover .video-card__img { transform: scale(1.03); }
+.video-card__media:hover .video-card__play { transform: translate(-50%, -50%) scale(1.08); }
+.video-card__title { margin-top: 56px; }
+.video-card__artist { margin-top: 23px; color: var(--control-primary); }  /* Figma #3CC9F0; the site's cyan reads better on white */
+
+@media (max-width: 1099px) {
+  /* the panel radius token drops to 30px here, so the panels follow their inner corners */
+  .music-feature { border-radius: calc(var(--radius-4xl) + 24px); }
+  .video-card { padding: 20px 20px 44px; border-radius: calc(var(--radius-4xl) + 20px); }
+  .video-card__media { border-radius: var(--radius-4xl); }
+}
+/* Tablet + mobile: the Figma mobile player (393 wide): Samples + controls, each song stacked over its artist */
+@media (max-width: 1023px) {
+  .music-feature { --container-max: 460px; border-radius: var(--radius-5xl); padding: 24px 28px 40px; gap: var(--px-24); }
+  .player { border-radius: var(--radius-md); }
+  .player__bar { grid-template-columns: 1fr auto; padding: var(--px-24); }
+  .player__label--artist { display: none; }
+  .player__list { min-height: 0; padding: 36px 24px; gap: var(--px-24); }
+  .track { display: flex; flex-direction: column; gap: 12px; }
+  .track.is-active .track__title::before { margin-left: 0; }
+  .platforms--music { flex-direction: column; align-items: center; gap: var(--px-16); }
+  .music-feature__title { max-width: 279px; }
+}
+@media (max-width: 767px) {
+  .music-body { padding: var(--px-24) 0 var(--px-48); }
+  .video-card { margin-top: var(--px-32); padding: 12px 12px 28px; border-radius: calc(var(--radius-4xl) + 12px); }
+  .video-card__title { margin-top: 28px; }
+  .video-card__artist { margin-top: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
