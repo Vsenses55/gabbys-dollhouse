@@ -904,7 +904,7 @@
   align-items: center;
   gap: var(--px-16);
   padding: 104px var(--px-32) 54px;
-  background: var(--surface-container);   /* rule: all content containers share this fill */
+  background: var(--surface-container-card);   /* card rows: same fill, top to bottom, so every card matches */
   border-radius: var(--radius-4xl);   /* 100 desktop / 50 mobile */
   text-align: center;
 }
@@ -1013,7 +1013,7 @@
   gap: 24px;
   height: 100%;
   padding: 8px 11px 27px;
-  background: var(--surface-container);   /* rule: all content containers share this fill */
+  background: var(--surface-container-card);   /* card rows: same fill, top to bottom, so every card matches */
   border-radius: var(--radius-3xl);
   transition: transform .25s ease;
 }

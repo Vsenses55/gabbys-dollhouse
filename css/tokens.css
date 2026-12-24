@@ -70,6 +70,13 @@
     var(--surface-container-start) 1.253%,
     var(--surface-container-end) 99.542%
   );
+  /* Same colours, running top to bottom: for rows of repeated cards, where a diagonal
+     puts each card's white edge beside its neighbour's cyan edge and they read unevenly */
+  --surface-container-card: linear-gradient(
+    180deg,
+    var(--surface-container-end) 0%,
+    var(--surface-container-start) 100%
+  );
 
   /* ---------- 3. Radius (Desktop mode) ---------- */
   --radius-none: var(--px-0);
