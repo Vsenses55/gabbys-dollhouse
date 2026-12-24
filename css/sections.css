@@ -441,7 +441,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: var(--px-24);
+  padding: 13px 13px var(--px-24);   /* the 13px frame is now the card's own fill, not a white border */
   background: var(--surface-container);   /* rule: all content containers share this fill */
   border-radius: var(--radius-3xl);
   text-align: center;
@@ -449,9 +449,8 @@
 .video-player {
   position: relative;
   width: 100%;
-  aspect-ratio: 700 / 393;
-  border: 13px solid var(--border-inverse);
-  border-radius: var(--radius-2xl); /* Figma: 78 */
+  aspect-ratio: 674 / 367;   /* Figma 700×393 including the old 13px border */
+  border-radius: calc(var(--radius-2xl) - 13px); /* Figma: 78 outside the frame */
   background: var(--surface-media);
   overflow: hidden;
 }
@@ -475,7 +474,6 @@
 
 @media (max-width: 767px) {
   .video { padding: var(--px-64) 0; }
-  .video-player { border-width: 0; }
   .video-player__play { width: 80px; height: 80px; }
   .video-frame { padding: var(--px-16) var(--px-16) var(--px-24); } /* even white frame on all sides */
   .video-player { border-radius: calc(var(--radius-3xl) - var(--px-16)); } /* nested radius */
